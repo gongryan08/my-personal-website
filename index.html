@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>巩源一 · 个人作品集 | 全栈开发者</title>
+  <meta name="description" content="巩源一的个人作品集：自我介绍、精选项目、GitHub 开源仓库、App 下载链接与联系方式。" />
+  <meta name="author" content="巩源一" />
+  <meta name="keywords" content="巩源一, 个人作品集, 全栈开发, 前端开发, 独立开发, 开源项目" />
+  <meta name="theme-color" content="#080b16" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="巩源一 · 个人作品集" />
+  <meta property="og:description" content="全栈开发者 / 独立开发者 · 精选作品 · 开源仓库 · App 下载" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    /* 首屏渲染前恢复主题（避免闪烁），并标记 JS 可用 */
+    (function () {
+      var root = document.documentElement;
+      root.classList.add("has-js");
+      try {
+        var saved = localStorage.getItem("gy-theme");
+        if (saved === "light" || saved === "dark") {
+          root.setAttribute("data-theme", saved);
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
+          root.setAttribute("data-theme", "light");
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- ===== SVG 图标库（通过 <use> 引用） ===== -->
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-github" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.42c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.4-3.88-1.4-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.09 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.21.66.8.55A11.5 11.5 0 0 0 12 .5Z" />
+    </symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M3.2 5.8h17.6v12.4H3.2z" />
+      <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="m3.9 6.7 8.1 5.9 8.1-5.9" />
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v11m0 0 4.2-4.2M12 14.5 7.8 10.3M4.6 17.4v1.3a1.8 1.8 0 0 0 1.8 1.8h11.2a1.8 1.8 0 0 0 1.8-1.8v-1.3" />
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M9 9h10.5v11H9z" />
+      <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M15 6.6V4H4.5v11H7" />
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.5 4.7 4.7L19.5 6.9" />
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7" />
+      <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M12 2.6v2.1M12 19.3v2.1M4.2 12H2.1M21.9 12h-2.1M5.6 5.6 4.1 4.1M19.9 19.9l-1.5-1.5M18.4 5.6l1.5-1.5M4.1 19.9l1.5-1.5" />
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M20.6 14.1A8.6 8.6 0 0 1 9.9 3.4a8.6 8.6 0 1 0 10.7 10.7Z" />
+    </symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m0 0-5.5 5.5M12 5l5.5 5.5" />
+    </symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h14m0 0-5.3-5.3M18.5 12l-5.3 5.3" />
+    </symbol>
+    <symbol id="i-external" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M14 4.5h5.5V10M19 5l-8 8" />
+      <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M18.5 14.2v4.5a1.8 1.8 0 0 1-1.8 1.8H5.3a1.8 1.8 0 0 1-1.8-1.8V7.3a1.8 1.8 0 0 1 1.8-1.8H9.8" />
+    </symbol>
+    <symbol id="i-code" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m8.5 8-4.5 4 4.5 4M15.5 8l4.5 4-4.5 4" />
+    </symbol>
+  </svg>
+  <!-- ===== 顶部导航 ===== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="返回首页">
+        <span class="brand-mark" aria-hidden="true">GY</span>
+        <span class="brand-text">巩源一</span>
+      </a>
+
+      <nav class="site-nav" id="siteNav" aria-label="主导航">
+        <ul>
+          <li><a href="#about">关于我</a></li>
+          <li><a href="#projects">作品集</a></li>
+          <li><a href="#apps">App 下载</a></li>
+          <li><a href="#contact">联系方式</a></li>
+          <li>
+            <a class="nav-github" href="https://github.com/gongyuanyi" target="_blank" rel="noopener noreferrer">
+              <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
+              <span>GitHub</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="切换深色 / 浅色主题" title="切换主题">
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun" /></svg>
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon" /></svg>
+        </button>
+        <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="siteNav">
+          <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===== Hero：自我介绍 ===== -->
+    <section class="hero" id="home">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>你好，我是</p>
+          <h1 class="hero-title">
+            巩源一
+            <span class="hero-title-en">GONG YUANYI</span>
+          </h1>
+          <p class="hero-role">全栈开发者 · 独立开发者 · 用户体验爱好者</p>
+          <p class="hero-intro">
+            我喜欢把想法从 <strong>0 到 1</strong> 做成真正能用的产品：从需求梳理、界面设计，
+            到前后端实现、打包上架与线上运维。日常专注于 Web 应用与移动端 App 开发，
+            相信「简洁的代码」和「克制的设计」同样重要。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">
+              查看作品
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+            </a>
+            <a class="btn btn-ghost" href="#apps">
+              <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+              下载 App
+            </a>
+          </div>
+          <ul class="hero-links" aria-label="快捷联系">
+            <li>
+              <a href="mailto:gongyuanyi@example.com">
+                <svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>
+                gongryan17@outlook.com
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/gongryan08" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
+                github.com/gongryan08
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <aside class="hero-card reveal" aria-label="个人速览">
+          <div class="avatar-wrap">
+            <img class="avatar" src="assets/avatar.svg" alt="巩源一的头像" width="104" height="104" />
+            <span class="avatar-status" title="目前可接新项目"></span>
+          </div>
+          <h2 class="hero-card-name">巩源一</h2>
+          <p class="hero-card-role">Full-stack Developer</p>
+          <ul class="hero-facts">
+            <li><span class="fact-key">坐标</span><span class="fact-val">中国 · 支持远程</span></li>
+            <li><span class="fact-key">方向</span><span class="fact-val">嵌入式开发</span></li>
+            <li><span class="fact-key">状态</span><span class="fact-val">可接新项目 · 欢迎交流</span></li>
+          </ul>
+          <div class="hero-badge">
+            <span class="pulse" aria-hidden="true"></span>
+            正在寻找有趣的合作机会
+          </div>
+        </aside>
+      </div>
+
+      <div class="container">
+        <ul class="stats reveal">
+          <li>
+            <strong data-count="2">2</strong><span class="plus">+</span>
+            <span class="stat-label">年开发经验</span>
+          </li>
+          <li>
+            <strong data-count="10">10</strong><span class="plus">+</span>
+            <span class="stat-label">完成的项目</span>
+          </li>
+          <li>
+            <strong data-count="2">2</strong><span class="plus"></span>
+            <span class="stat-label">已上架 App</span>
+          </li>
+          <li>
+            <strong data-count="10">10</strong><span class="plus">+</span>
+            <span class="stat-label">累计下载量</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <!-- ===== 关于我 ===== -->
+    <section class="section" id="about">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-kicker">01 — About</p>
+          <h2 class="section-title">关于我</h2>
+          <p class="section-desc">一个喜欢折腾、也喜欢把事情做完的人。</p>
+        </header>
+
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p>
+              你好！我是<strong>巩源一</strong>，一名全栈开发者。我的工作方式很简单：
+              先想清楚「用户到底要什么」，再用尽量少的代码把这条路径打通。
+            </p>
+            <p>
+              我做过企业级的后台系统，也独立完成过从设计到上架的移动端 App。
+              我通常使用ESP-IDF编写嵌入式软件（例如：智能家居设备，使用Python编写脚本进行数据处理和分析）。
+            </p>
+            <p>
+              除了写代码，我也喜欢写文档、做开源、研究性能优化与交互细节。
+              如果你有一个还没落地的想法，或者正在寻找一位可以把产品从原型推到线上的人，
+              欢迎随时给我发邮件。
+            </p>
+            <ul class="about-tags" aria-label="关键词">
+              <li>产品思维</li>
+              <li>注重性能</li>
+              <li>开源贡献</li>
+              <li>独立交付</li>
+              <li>持续学习</li>
+            </ul>
+          </div>
+
+          <div class="skills card reveal">
+            <h3 class="skills-title">
+              <svg class="icon" aria-hidden="true"><use href="#i-code" /></svg>
+              技能栈
+            </h3>
+
+            <div class="skill-group">
+              <p class="skill-group-title">前端</p>
+              <ul class="chips">
+                <li>HTML5 / CSS3</li>
+                <li>JavaScript (ES2023)</li>
+              </ul>
+            </div>
+
+            <div class="skill-group">
+              <p class="skill-group-title">后端与数据</p>
+              <ul class="chips">
+                <li>Python</li>
+                <li>C/C++</li>
+              </ul>
+            </div>
+
+            <div class="skill-group">
+              <p class="skill-group-title">工具与协作</p>
+              <ul class="chips">
+                <li>Git / GitHub</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ===== 作品集 ===== -->
+    <section class="section section-alt" id="projects">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-kicker">02 — Projects</p>
+          <h2 class="section-title">作品集</h2>
+          <p class="section-desc">
+            从嵌入式开发到Web 应用、移动端 App，挑了一些我自己比较满意的作品。
+          </p>
+        </header>
+
+        <div class="filter-bar reveal" role="group" aria-label="按类型筛选作品">
+          <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button class="filter-btn" type="button" data-filter="web" aria-pressed="false">Web 应用</button>
+          <button class="filter-btn" type="button" data-filter="app" aria-pressed="false">App</button>
+          <button class="filter-btn" type="button" data-filter="oss" aria-pressed="false">开源项目</button>
+          <button class="filter-btn" type="button" data-filter="tool" aria-pressed="false">效率工具</button>
+        </div>
+        <p class="sr-only" id="filterStatus" role="status" aria-live="polite"></p>
+
+        <div class="projects-grid" id="projectsGrid">
+          <article class="card project-card reveal" data-cat="app oss">
+            <div class="project-thumb thumb-a" aria-hidden="true"><span>🧠</span></div>
+            <div class="project-body">
+              <div class="project-head">
+                <h3 class="project-title">智能家具控制器</h3>
+                <span class="project-year">2025</span>
+              </div>
+              <p class="project-desc">
+                使用Arduino编写嵌入式软件，实现智能家居设备的功能，如温度监测、湿度监测、光照监测等。
+              </p>
+              <ul class="tags">
+                <li>ESP-IDF</li><li>C/C++</li><li>Python</li>
+              </ul>
+              <div class="project-links">
+                <a class="link-arrow" href="https://github.com/gongryan08/home-automation-controller" target="_blank" rel="noopener noreferrer">
+                  <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>源码
+                </a>
+              </div>
+            </div>
+          </article>
+          
+        </div>
+
+        <div class="projects-more reveal">
+          <p>更多实验性项目与代码片段都放在 GitHub 上，欢迎 Star 与提 Issue 👋</p>
+          <a class="btn btn-ghost" href="https://github.com/gongryan08?tab=repositories" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
+            浏览全部仓库
+          </a>
+        </div>
+      </div>
+    </section>
+    <!-- ===== App 下载 ===== -->
+    <section class="section section-alt" id="apps">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-kicker">03 — Apps</p>
+          <h2 class="section-title">App 下载</h2>
+          <p class="section-desc">
+            全部由我自己设计、开发并维护，无广告、无强制登录。点击按钮即可下载安装包。
+          </p>
+        </header>
+
+        <div class="apps-grid">
+
+          <article class="card app-card reveal">
+            <div class="app-icon app-icon-b" aria-hidden="true"><span>⏱️</span></div>
+            <div class="app-main">
+              <div class="app-title-row">
+                <h3 class="app-name">专注时钟 · Focus</h3>
+                <span class="version-badge">v1.4.2</span>
+              </div>
+              <p class="app-desc">
+                番茄工作法 + 白噪音的专注工具，统计每日专注时长，支持桌面小组件与勿扰模式。
+              </p>
+              <ul class="app-meta">
+                <li>Windows 10 / 11 (x64)</li>
+                <li>1.0 MB</li>
+                <li>更新于 2026-12-13</li>
+              </ul>
+              <div class="app-actions">
+                <a class="btn btn-primary btn-sm" href="downloads/Focus-v1.0.0.exe" download>
+                  <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+                  下载 Windows 安装包
+                </a>
+              </div>
+            </div>
+          </article>
+          
+        </div>
+
+        <div class="install-note card reveal">
+          <h3 class="install-note-title">安装说明</h3>
+          <ul>
+            <li><strong>Windows：</strong>下载 <code>Focus.exe</code> 后，双击安装即可。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <!-- ===== 联系方式 ===== -->
+    <section class="section" id="contact">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-kicker">04 — Contact</p>
+          <h2 class="section-title">联系方式</h2>
+          <p class="section-desc">有想做的项目、想聊的技术，或者只是打个招呼，都欢迎给我来信。</p>
+        </header>
+
+        <div class="contact-grid">
+          <div class="card contact-card contact-email reveal">
+            <p class="contact-label">
+              <svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>
+              个人邮箱
+              </p>
+              <p class="contact-value contact-value-lg">
+                <a href="mailto:gongryan17@outlook.com">gongryan17@outlook.com</a>
+            </p>
+            <p class="contact-hint">工作日内一般 24 小时内回复</p>
+            <div class="contact-actions">
+              <button class="btn btn-primary btn-sm" id="copyEmail" type="button" data-email="gongryan17@outlook.com">
+                <svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg>
+                <span class="btn-label">复制邮箱</span>
+              </button>
+              <a class="btn btn-ghost btn-sm" href="mailto:gongryan17@outlook.com?subject=%E6%9D%A5%E8%87%AA%E4%BD%9C%E5%93%81%E9%9B%86%E7%AB%99%E7%82%B9%E7%9A%84%E8%81%94%E7%B3%BB">
+                <svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>
+                写邮件
+              </a>
+            </div>
+          </div>
+
+          <a class="card contact-card contact-link reveal" href="https://github.com/gongryan08" target="_blank" rel="noopener noreferrer">
+            <p class="contact-label">
+              <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
+              GitHub
+            </p>
+            <p class="contact-value">github.com/gongryan08</p>
+            <p class="contact-hint">源码、开源项目与日常练手</p>
+            <span class="contact-arrow" aria-hidden="true">
+              <svg class="icon"><use href="#i-arrow-right" /></svg>
+            </span>
+          </a>
+
+          <a class="card contact-card contact-link reveal" href="#projects">
+            <p class="contact-label">
+              <svg class="icon" aria-hidden="true"><use href="#i-code" /></svg>
+              更多作品
+            </p>
+            <p class="contact-value">回到作品集</p>
+            <p class="contact-hint">每个项目都附源码</p>
+            <span class="contact-arrow" aria-hidden="true">
+              <svg class="icon"><use href="#i-arrow-right" /></svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== 页脚 ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">GY</span>
+        <div>
+          <p class="footer-name">巩源一</p>
+          <p class="footer-desc">全栈开发者 · 独立开发者</p>
+        </div>
+      </div>
+
+      <nav class="footer-nav" aria-label="页脚导航">
+        <a href="#about">关于我</a>
+        <a href="#projects">作品集</a>
+        <a href="#apps">App 下载</a>
+        <a href="#contact">联系方式</a>
+        <a href="https://github.com/gongryan08" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+
+      <p class="footer-copy">
+        © <span id="year">2026</span> 巩源一 · 本站使用 HTML / CSS / JavaScript 手写
+      </p>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" type="button" aria-label="回到页面顶部" title="回到顶部">
+    <svg class="icon" aria-hidden="true"><use href="#i-arrow-up" /></svg>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

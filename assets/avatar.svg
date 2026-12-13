@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="巩源一的头像占位图">
+  <defs>
+    <linearGradient id="ava-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6c8cff" />
+      <stop offset="0.55" stop-color="#8b7cf6" />
+      <stop offset="1" stop-color="#22d3ee" />
+    </linearGradient>
+    <clipPath id="ava-clip">
+      <rect width="200" height="200" rx="56" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#ava-clip)">
+    <rect width="200" height="200" fill="url(#ava-bg)" />
+    <circle cx="152" cy="46" r="54" fill="#ffffff" opacity="0.10" />
+    <circle cx="42" cy="168" r="46" fill="#ffffff" opacity="0.08" />
+    <circle cx="100" cy="80" r="32" fill="#0b1224" opacity="0.82" />
+    <path d="M38 192a62 62 0 0 1 124 0Z" fill="#0b1224" opacity="0.82" />
+  </g>
+</svg>
